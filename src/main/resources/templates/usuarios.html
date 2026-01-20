@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<table border="1">
+    <tr>
+        <th>Nombre</th>
+        <th>Rol</th>
+    </tr>
+    <tr th:each="u : ${usuarios}">
+        <td th:text="${u.nombre}"></td>
+        <td th:text="${u.rol}"></td>
+    </tr>
+</table>
+<div>
+
+    <a th:if="${currentPage > 0}"
+    th:href="@{/usuarios(
+            page=${currentPage - 1},
+            size=${param.size}
+    )}">
+        Anterior
+    </a>
+
+    <span>
+        Página <span th:text="${currentPage + 1}"></span>
+        de <span th:text="${totalPages}"></span>
+    </span>
+
+    <a th:if="${currentPage + 1 < totalPages}"
+    th:href="@{/usuarios(
+            page=${currentPage + 1},
+            size=${param.size}
+    )}">
+        Siguiente
+    </a>
+<ul>
+    <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:href="@{/usuarios(page=${i})}"
+           th:text="${i + 1}"></a>
+    </li>
+</ul>
+</div>
+</body>
+</html>

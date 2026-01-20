@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento</title>
+</head>
+<body>
+
+<form action="/usuarios/guardar" method="post" th:object="${usuario}">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{firstName}" />
+
+    <label>Rol:</label>
+    <select th:field="*{role}">
+        <option th:each="rol : ${roles}"
+                th:value="${rol}"
+                th:text="${rol}">
+        </option>
+    </select>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+</body>
+</html>
